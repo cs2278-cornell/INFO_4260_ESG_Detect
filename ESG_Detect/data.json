@@ -1,0 +1,504 @@
+{
+  "funds": [
+    {
+      "ai_exposure_pct": 1.8,
+      "weighted_env_score": 0.5897,
+      "contradiction_score": 0.0106,
+      "total_portfolio_value": 6398540128,
+      "ai_portfolio_value": 115246612,
+      "holdings": [
+        {
+          "company": "ASML",
+          "value": 114239385,
+          "portfolio_weight_pct": 1.785,
+          "env_score": 0.588,
+          "disclosure": "full"
+        },
+        {
+          "company": "AMD",
+          "value": 455514,
+          "portfolio_weight_pct": 0.007,
+          "env_score": 0.653,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Oracle",
+          "value": 386350,
+          "portfolio_weight_pct": 0.006,
+          "env_score": 0.931,
+          "disclosure": "none"
+        },
+        {
+          "company": "Applied Materials",
+          "value": 165361,
+          "portfolio_weight_pct": 0.003,
+          "env_score": 0.787,
+          "disclosure": "partial"
+        }
+      ],
+      "fund_name": "Vanguard ESG U.S. Stock ETF (ESGV)",
+      "cik": 52848,
+      "filing_date": "2026-04-28",
+      "filing_type": "NPORT-P"
+    },
+    {
+      "ai_exposure_pct": 0.0,
+      "weighted_env_score": 0,
+      "contradiction_score": 0.0,
+      "total_portfolio_value": 2457036100,
+      "ai_portfolio_value": 0,
+      "holdings": [],
+      "fund_name": "iShares ESG Aware MSCI USA ETF (ESGU)",
+      "cik": 1100663,
+      "filing_date": "2026-04-23",
+      "filing_type": "NPORT-P"
+    },
+    {
+      "ai_exposure_pct": 0.0,
+      "weighted_env_score": 0,
+      "contradiction_score": 0.0,
+      "total_portfolio_value": 2457036100,
+      "ai_portfolio_value": 0,
+      "holdings": [],
+      "fund_name": "iShares MSCI KLD 400 Social ETF (DSI)",
+      "cik": 1100663,
+      "filing_date": "2026-04-23",
+      "filing_type": "NPORT-P"
+    },
+    {
+      "ai_exposure_pct": 26.85,
+      "weighted_env_score": 0.767,
+      "contradiction_score": 0.2059,
+      "total_portfolio_value": 1489770750,
+      "ai_portfolio_value": 399978431,
+      "holdings": [
+        {
+          "company": "Google",
+          "value": 74218532,
+          "portfolio_weight_pct": 4.982,
+          "env_score": 0.865,
+          "disclosure": "partial"
+        },
+        {
+          "company": "NVIDIA",
+          "value": 69312165,
+          "portfolio_weight_pct": 4.653,
+          "env_score": 0.692,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Microsoft",
+          "value": 62814016,
+          "portfolio_weight_pct": 4.216,
+          "env_score": 0.971,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Apple",
+          "value": 61826401,
+          "portfolio_weight_pct": 4.15,
+          "env_score": 0.508,
+          "disclosure": "full"
+        },
+        {
+          "company": "Meta",
+          "value": 42285365,
+          "portfolio_weight_pct": 2.838,
+          "env_score": 0.796,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Amazon",
+          "value": 34555369,
+          "portfolio_weight_pct": 2.32,
+          "env_score": 1.0,
+          "disclosure": "none"
+        },
+        {
+          "company": "Broadcom",
+          "value": 16860261,
+          "portfolio_weight_pct": 1.132,
+          "env_score": 0.649,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Salesforce",
+          "value": 15283452,
+          "portfolio_weight_pct": 1.026,
+          "env_score": 0.418,
+          "disclosure": "full"
+        },
+        {
+          "company": "Qualcomm",
+          "value": 9063597,
+          "portfolio_weight_pct": 0.608,
+          "env_score": 0.639,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Oracle",
+          "value": 4812522,
+          "portfolio_weight_pct": 0.323,
+          "env_score": 0.931,
+          "disclosure": "none"
+        },
+        {
+          "company": "Applied Materials",
+          "value": 4240078,
+          "portfolio_weight_pct": 0.285,
+          "env_score": 0.787,
+          "disclosure": "partial"
+        },
+        {
+          "company": "IBM",
+          "value": 1912035,
+          "portfolio_weight_pct": 0.128,
+          "env_score": 0.49,
+          "disclosure": "full"
+        },
+        {
+          "company": "Vistra",
+          "value": 1427125,
+          "portfolio_weight_pct": 0.096,
+          "env_score": 0.8,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Constellation Energy",
+          "value": 1367508,
+          "portfolio_weight_pct": 0.092,
+          "env_score": 0.748,
+          "disclosure": "partial"
+        }
+      ],
+      "fund_name": "Calvert U.S. Large Cap Core (CSXAX)",
+      "cik": 804239,
+      "filing_date": "2026-03-02",
+      "filing_type": "NPORT-P"
+    },
+    {
+      "ai_exposure_pct": 28.61,
+      "weighted_env_score": 0.7877,
+      "contradiction_score": 0.2254,
+      "total_portfolio_value": 34147054545,
+      "ai_portfolio_value": 9769431599,
+      "holdings": [
+        {
+          "company": "Google",
+          "value": 1853443825,
+          "portfolio_weight_pct": 5.428,
+          "env_score": 0.865,
+          "disclosure": "partial"
+        },
+        {
+          "company": "NVIDIA",
+          "value": 1646093061,
+          "portfolio_weight_pct": 4.821,
+          "env_score": 0.692,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Microsoft",
+          "value": 1551813348,
+          "portfolio_weight_pct": 4.545,
+          "env_score": 0.971,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Amazon",
+          "value": 1533823576,
+          "portfolio_weight_pct": 4.492,
+          "env_score": 1.0,
+          "disclosure": "none"
+        },
+        {
+          "company": "Apple",
+          "value": 1186406072,
+          "portfolio_weight_pct": 3.474,
+          "env_score": 0.508,
+          "disclosure": "full"
+        },
+        {
+          "company": "Broadcom",
+          "value": 706166564,
+          "portfolio_weight_pct": 2.068,
+          "env_score": 0.649,
+          "disclosure": "partial"
+        },
+        {
+          "company": "AMD",
+          "value": 550050308,
+          "portfolio_weight_pct": 1.611,
+          "env_score": 0.653,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Salesforce",
+          "value": 363950126,
+          "portfolio_weight_pct": 1.066,
+          "env_score": 0.418,
+          "disclosure": "full"
+        },
+        {
+          "company": "Oracle",
+          "value": 315803832,
+          "portfolio_weight_pct": 0.925,
+          "env_score": 0.931,
+          "disclosure": "none"
+        },
+        {
+          "company": "Intel",
+          "value": 56110589,
+          "portfolio_weight_pct": 0.164,
+          "env_score": 0.77,
+          "disclosure": "partial"
+        },
+        {
+          "company": "ASML",
+          "value": 3546429,
+          "portfolio_weight_pct": 0.01,
+          "env_score": 0.588,
+          "disclosure": "full"
+        },
+        {
+          "company": "Meta",
+          "value": 2223869,
+          "portfolio_weight_pct": 0.007,
+          "env_score": 0.796,
+          "disclosure": "partial"
+        }
+      ],
+      "fund_name": "Parnassus Investments",
+      "cik": 948669,
+      "filing_date": "2026-05-12",
+      "filing_type": "13F-HR"
+    },
+    {
+      "ai_exposure_pct": 21.04,
+      "weighted_env_score": 0.7555,
+      "contradiction_score": 0.159,
+      "total_portfolio_value": 870939686922,
+      "ai_portfolio_value": 183253351081,
+      "holdings": [
+        {
+          "company": "NVIDIA",
+          "value": 38468012425,
+          "portfolio_weight_pct": 4.417,
+          "env_score": 0.692,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Apple",
+          "value": 31130847250,
+          "portfolio_weight_pct": 3.574,
+          "env_score": 0.508,
+          "disclosure": "full"
+        },
+        {
+          "company": "Google",
+          "value": 27883875253,
+          "portfolio_weight_pct": 3.202,
+          "env_score": 0.865,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Microsoft",
+          "value": 26035672240,
+          "portfolio_weight_pct": 2.989,
+          "env_score": 0.971,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Amazon",
+          "value": 15968250713,
+          "portfolio_weight_pct": 1.833,
+          "env_score": 1.0,
+          "disclosure": "none"
+        },
+        {
+          "company": "Broadcom",
+          "value": 11949856188,
+          "portfolio_weight_pct": 1.372,
+          "env_score": 0.649,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Meta",
+          "value": 11813815381,
+          "portfolio_weight_pct": 1.356,
+          "env_score": 0.796,
+          "disclosure": "partial"
+        },
+        {
+          "company": "AMD",
+          "value": 3925506528,
+          "portfolio_weight_pct": 0.451,
+          "env_score": 0.653,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Oracle",
+          "value": 2534585764,
+          "portfolio_weight_pct": 0.291,
+          "env_score": 0.931,
+          "disclosure": "none"
+        },
+        {
+          "company": "Eaton",
+          "value": 1969736270,
+          "portfolio_weight_pct": 0.226,
+          "env_score": 0.626,
+          "disclosure": "partial"
+        },
+        {
+          "company": "IBM",
+          "value": 1876621385,
+          "portfolio_weight_pct": 0.215,
+          "env_score": 0.49,
+          "disclosure": "full"
+        },
+        {
+          "company": "Salesforce",
+          "value": 1709920613,
+          "portfolio_weight_pct": 0.196,
+          "env_score": 0.418,
+          "disclosure": "full"
+        },
+        {
+          "company": "Qualcomm",
+          "value": 1484927548,
+          "portfolio_weight_pct": 0.17,
+          "env_score": 0.639,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Intel",
+          "value": 1139345293,
+          "portfolio_weight_pct": 0.131,
+          "env_score": 0.77,
+          "disclosure": "partial"
+        },
+        {
+          "company": "ASML",
+          "value": 1072397141,
+          "portfolio_weight_pct": 0.123,
+          "env_score": 0.588,
+          "disclosure": "full"
+        },
+        {
+          "company": "Constellation Energy",
+          "value": 960055833,
+          "portfolio_weight_pct": 0.11,
+          "env_score": 0.748,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Equinix",
+          "value": 952201406,
+          "portfolio_weight_pct": 0.109,
+          "env_score": 0.644,
+          "disclosure": "full"
+        },
+        {
+          "company": "Vistra",
+          "value": 796380497,
+          "portfolio_weight_pct": 0.091,
+          "env_score": 0.8,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Vertiv",
+          "value": 776374436,
+          "portfolio_weight_pct": 0.089,
+          "env_score": 0.713,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Digital Realty",
+          "value": 533776804,
+          "portfolio_weight_pct": 0.061,
+          "env_score": 0.985,
+          "disclosure": "none"
+        },
+        {
+          "company": "Iron Mountain",
+          "value": 226410923,
+          "portfolio_weight_pct": 0.026,
+          "env_score": 0.708,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Americold",
+          "value": 44781190,
+          "portfolio_weight_pct": 0.005,
+          "env_score": 0.764,
+          "disclosure": "none"
+        }
+      ],
+      "fund_name": "TIAA-CREF Social Choice",
+      "cik": 886982,
+      "filing_date": "2026-05-15",
+      "filing_type": "13F-HR"
+    },
+    {
+      "fund_name": "Fidelity U.S. Sustainability Index (FITLX)",
+      "cik": 35315,
+      "filing_date": "2026-02-28",
+      "filing_type": "manual",
+      "ai_exposure_pct": 34.94,
+      "weighted_env_score": 0.8045,
+      "contradiction_score": 0.2811,
+      "total_portfolio_value": 4930000000,
+      "ai_portfolio_value": 1722541998,
+      "holdings": [
+        {
+          "company": "NVIDIA",
+          "value": 637942000,
+          "portfolio_weight_pct": 12.94,
+          "env_score": 0.692,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Google",
+          "value": 553146000,
+          "portfolio_weight_pct": 11.22,
+          "env_score": 0.865,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Microsoft",
+          "value": 372708000,
+          "portfolio_weight_pct": 7.56,
+          "env_score": 0.971,
+          "disclosure": "partial"
+        },
+        {
+          "company": "AMD",
+          "value": 80851999,
+          "portfolio_weight_pct": 1.64,
+          "env_score": 0.653,
+          "disclosure": "partial"
+        },
+        {
+          "company": "Applied Materials",
+          "value": 43877000,
+          "portfolio_weight_pct": 0.89,
+          "env_score": 0.787,
+          "disclosure": "partial"
+        },
+        {
+          "company": "IBM",
+          "value": 34016999,
+          "portfolio_weight_pct": 0.69,
+          "env_score": 0.49,
+          "disclosure": "full"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "weight_energy": 0.4,
+    "weight_water": 0.2,
+    "weight_scope3": 0.4
+  }
+}

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESG Contradiction Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #f0f6fb;
+    --bg2:      #ffffff;
+    --bg3:      #e3eef7;
+    --bg4:      #d0e4f0;
+    --navy:     #0a2e4a;
+    --blue:     #1565a0;
+    --blue2:    #2980c4;
+    --teal:     #0e7c6e;
+    --teal2:    #17a38f;
+    --border:   #c2d8ea;
+    --border2:  #9ec0d8;
+    --text:     #0a2e4a;
+    --text2:    #2c5f82;
+    --text3:    #6a95b0;
+    --red:      #c0392b;
+    --amber:    #b7770d;
+    --green:    #1e7e4a;
+    --serif:    'Playfair Display', Georgia, serif;
+    --sans:     'Source Sans 3', 'Trebuchet MS', sans-serif;
+  }
+
+  html { font-size: 16px; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 1rem; min-height: 100vh; font-weight: 400; }
+
+  /* header */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d3d5f 60%, #0e5c7a 100%);
+    padding: 2.5rem 3.5rem 2.2rem;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='40' cy='40' r='30' stroke='%23ffffff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .logo { position: relative; }
+  .logo-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; font-weight: 400; }
+  .logo-title { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; color: #fff; letter-spacing: -0.01em; line-height: 1.1; margin-bottom: 8px; }
+  .logo-title span { color: #7dd3fc; }
+  .logo-sub { font-size: 0.92rem; color: rgba(255,255,255,0.65); max-width: 500px; line-height: 1.6; font-weight: 300; }
+  .header-meta { position: relative; text-align: right; font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 2; }
+  .header-meta strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+
+  /* nav */
+  nav { background: var(--bg2); border-bottom: 2px solid var(--border); padding: 0 3.5rem; display: flex; box-shadow: 0 2px 8px rgba(10,46,74,0.06); }
+  .nav-btn { background: none; border: none; border-bottom: 3px solid transparent; color: var(--text3); font-family: var(--sans); font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em; padding: 1.1rem 1.6rem 1rem; cursor: pointer; transition: color 0.15s, border-color 0.15s; margin-bottom: -2px; text-transform: uppercase; }
+  .nav-btn:hover { color: var(--blue); }
+  .nav-btn.active { color: var(--blue); border-bottom-color: var(--blue2); }
+
+  /* main */
+  main { padding: 2.5rem 3.5rem; max-width: 1300px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* stat row */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 2.5rem; }
+  .stat { background: var(--bg2); border: 1.5px solid var(--border); border-top: 4px solid var(--blue2); padding: 1.4rem 1.6rem; border-radius: 4px; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; font-weight: 600; }
+  .stat-value { font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--navy); line-height: 1; }
+  .stat-sub { font-size: 0.78rem; color: var(--text3); margin-top: 5px; }
+
+  /* section title */
+  .section-title { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text3); margin-bottom: 1.25rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* methodology block — bottom of page */
+  .method-block { margin-top: 3rem; background: var(--bg2); border: 1.5px solid var(--border); border-top: 4px solid var(--teal); padding: 1.75rem 2rem; border-radius: 4px; }
+  .method-block-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 1rem; }
+  .method-block p { font-size: 0.88rem; color: var(--text2); line-height: 1.8; margin-bottom: 0.75rem; }
+  .method-block p:last-child { margin-bottom: 0; }
+  .method-block strong { color: var(--navy); }
+
+  /* table wrap */
+  .table-wrap { background: var(--bg2); border: 1.5px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .fund-table { width: 100%; border-collapse: collapse; }
+  .fund-table th { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); text-align: left; padding: 0.9rem 1.25rem; background: var(--bg3); border-bottom: 1.5px solid var(--border); font-weight: 600; }
+  .fund-table th:last-child { text-align: right; }
+  .fund-table td { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--bg3); font-size: 0.95rem; vertical-align: middle; }
+  .fund-table tr:last-child td { border-bottom: none; }
+  .fund-table tr:hover td { background: #f5f9fd; cursor: pointer; }
+  .fund-name-cell { font-family: var(--serif); font-size: 1.05rem; color: var(--navy); font-weight: 600; }
+  .fund-meta { font-size: 0.78rem; color: var(--text3); margin-top: 3px; }
+  .filing-type-badge { display: inline-block; font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; font-weight: 600; background: var(--bg3); color: var(--text3); border: 1px solid var(--border); }
+  .bar-wrap { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; width: 160px; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+  /* badges */
+  .badge { display: inline-block; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; font-weight: 600; }
+  .badge-high { background: #fde8e6; color: var(--red); }
+  .badge-med  { background: #fef3dc; color: var(--amber); }
+  .badge-low  { background: #e0f5ec; color: var(--green); }
+  .disc-full    { background: #e0f5ec; color: var(--green); }
+  .disc-partial { background: #fef3dc; color: var(--amber); }
+  .disc-none    { background: #fde8e6; color: var(--red); }
+
+  /* detail panel */
+  .detail-panel { display: none; background: var(--bg2); border: 1.5px solid var(--border2); border-left: 5px solid var(--blue2); padding: 2rem; margin-top: 1.5rem; border-radius: 4px; }
+  .detail-panel.open { display: block; }
+  .detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+  .detail-title { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); font-weight: 600; }
+  .detail-close { background: none; border: 1.5px solid var(--border2); color: var(--text2); font-family: var(--sans); font-size: 0.82rem; padding: 5px 14px; cursor: pointer; border-radius: 3px; font-weight: 500; }
+  .detail-close:hover { background: var(--bg3); }
+  .detail-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+  .detail-stat { background: var(--bg3); border: 1px solid var(--border); padding: 1rem 1.25rem; border-radius: 4px; }
+  .holdings-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .holdings-table th { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1.5px solid var(--border); background: var(--bg3); font-weight: 600; }
+  .holdings-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--bg3); }
+  .holdings-table tr:last-child td { border-bottom: none; }
+
+  /* companies grid */
+  .companies-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .company-card { background: var(--bg2); border: 1.5px solid var(--border); border-radius: 6px; padding: 1.4rem 1.6rem; transition: box-shadow 0.2s; }
+  .company-card:hover { box-shadow: 0 4px 16px rgba(10,46,74,0.1); }
+  .company-card-name { font-family: var(--serif); font-size: 1.05rem; color: var(--navy); font-weight: 600; margin-bottom: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
+  .metric-line { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text3); padding: 5px 0; border-bottom: 1px solid var(--bg3); }
+  .metric-line:last-of-type { border-bottom: none; }
+  .metric-val { color: var(--text2); font-weight: 600; }
+  .env-bar-wrap { height: 4px; background: var(--bg3); margin-top: 12px; border-radius: 2px; overflow: hidden; }
+  .env-bar-fill { height: 100%; border-radius: 2px; }
+
+  /* score tab */
+  .score-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
+  .score-controls { background: var(--bg2); border: 1.5px solid var(--border); border-radius: 6px; padding: 1.75rem; }
+  .control-block-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); margin-bottom: 1rem; font-weight: 600; }
+  .slider-row { margin-bottom: 1.2rem; }
+  .slider-label { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text2); margin-bottom: 6px; font-weight: 500; }
+  .slider-val { color: var(--blue); font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--blue2); }
+  .fund-select { width: 100%; background: var(--bg); border: 1.5px solid var(--border2); color: var(--navy); font-family: var(--sans); font-size: 0.92rem; padding: 9px 12px; margin-bottom: 1.75rem; border-radius: 4px; cursor: pointer; font-weight: 500; }
+  .score-result { background: var(--bg3); border: 1.5px solid var(--border); border-left: 5px solid var(--teal2); padding: 1.5rem; margin-top: 1.5rem; border-radius: 4px; }
+  .score-big { font-family: var(--serif); font-size: 3.5rem; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .score-desc { font-size: 0.82rem; color: var(--text3); margin-top: 4px; }
+  .chart-area { background: var(--bg2); border: 1.5px solid var(--border); border-radius: 6px; padding: 1.75rem; }
+
+  /* disclosure tab */
+  .disc-table { width: 100%; border-collapse: collapse; }
+  .disc-table th { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); text-align: left; padding: 0.8rem 1.1rem; background: var(--bg3); border-bottom: 1.5px solid var(--border); font-weight: 600; }
+  .disc-table td { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--bg3); font-size: 0.88rem; vertical-align: middle; }
+  .disc-table tr:hover td { background: #f5f9fd; }
+  .finding-tag { font-size: 0.68rem; letter-spacing: 0.06em; background: #fde8e6; color: var(--red); padding: 2px 7px; border-radius: 10px; font-weight: 600; text-transform: uppercase; margin-left: 4px; }
+
+  /* footer */
+  footer { border-top: 1.5px solid var(--border); padding: 1.5rem 3.5rem; font-size: 0.78rem; color: var(--text3); display: flex; justify-content: space-between; margin-top: 4rem; background: var(--bg2); }
+
+  /* loading */
+  #loading { position: fixed; inset: 0; background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; gap: 16px; }
+  .loading-title { font-family: var(--serif); font-size: 1.5rem; color: #7dd3fc; }
+  .loading-text { font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  .empty-state { padding: 2rem; text-align: center; color: var(--text3); font-size: 0.95rem; }
+
+  /* manual filing badge */
+  .filing-manual { background: rgba(106,158,92,0.12); color: var(--green); border: 1px solid rgba(106,158,92,0.25); }
+
+  /* performance tab */
+  .perf-controls { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 1.75rem; flex-wrap: wrap; }
+  .perf-control-group { display: flex; flex-direction: column; gap: 6px; }
+  .perf-control-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); font-weight: 600; }
+  .perf-toggle-group { display: flex; border: 1.5px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .perf-toggle { background: none; border: none; padding: 7px 16px; font-family: var(--sans); font-size: 0.82rem; font-weight: 500; color: var(--text3); cursor: pointer; transition: background 0.15s, color 0.15s; }
+  .perf-toggle.active { background: var(--blue2); color: #fff; }
+  .perf-toggle:hover:not(.active) { background: var(--bg3); color: var(--blue); }
+  .fund-checkbox-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .fund-cb-label { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text2); cursor: pointer; padding: 5px 11px; border: 1.5px solid var(--border); border-radius: 20px; transition: background 0.15s, border-color 0.15s; user-select: none; }
+  .fund-cb-label:hover { background: var(--bg3); }
+  .fund-cb-label input { display: none; }
+  .fund-cb-label.checked { background: rgba(41,128,196,0.07); color: var(--navy); font-weight: 600; }
+  .fund-cb-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .perf-chart-wrap { background: var(--bg2); border: 1.5px solid var(--border); border-radius: 6px; padding: 1.75rem; margin-bottom: 1.75rem; }
+  .perf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin-bottom: 2rem; }
+  .perf-card { background: var(--bg2); border: 1.5px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+  .perf-card-name { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .perf-card-ticker { font-size: 0.78rem; color: var(--text3); margin-bottom: 0.85rem; }
+  .perf-stat-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text3); padding: 5px 0; border-bottom: 1px solid var(--bg3); }
+  .perf-stat-row:last-of-type { border-bottom: none; }
+  .perf-stat-val { font-weight: 600; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .highlight-row { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border) !important; }
+
+  @media (max-width: 960px) {
+    header, nav, main { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .score-layout { grid-template-columns: 1fr; }
+    .logo-title { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="loading-title">ESG Contradiction Index</div>
+  <div class="loading-text">Loading SEC filing data...</div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-eyebrow">INFO 4260 · Computing on Earth · Cornell University · 2025</div>
+    <div class="logo-title">ESG <span>Contradiction</span> Index</div>
+    <div class="logo-sub">Mapping the gap between sustainable investment claims and the environmental footprint of AI infrastructure — using real SEC 13-F and N-PORT filings from ESG-labeled funds.</div>
+  </div>
+  <div class="header-meta">
+    <div id="meta-funds"><strong>—</strong> ESG funds</div>
+    <div id="meta-date">SEC 13-F &amp; N-PORT filings</div>
+    <div>cs2278 &nbsp;·&nbsp; jl3359</div>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showTab('overview', this)">Fund Explorer</button>
+  <button class="nav-btn" onclick="showTab('performance', this)">Fund Performance</button>
+  <button class="nav-btn" onclick="showTab('companies', this)">Company Footprints</button>
+  <button class="nav-btn" onclick="showTab('score', this)">Contradiction Score</button>
+  <button class="nav-btn" onclick="showTab('disclosure', this)">Disclosure Gaps</button>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="section active">
+    <div class="stat-row" id="stat-row"></div>
+    <div class="section-title">ESG-labeled funds — ranked by contradiction score</div>
+    <div class="table-wrap">
+      <table class="fund-table">
+        <thead>
+          <tr>
+            <th>Fund</th>
+            <th>Filing Type</th>
+            <th>Filing Date</th>
+            <th>AI Exposure</th>
+            <th>Score Bar</th>
+            <th>Score</th>
+            <th style="text-align:right">Rating</th>
+          </tr>
+        </thead>
+        <tbody id="fund-tbody"></tbody>
+      </table>
+    </div>
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-header">
+        <div class="detail-title" id="detail-title"></div>
+        <button class="detail-close" onclick="closeDetail()">Close ✕</button>
+      </div>
+      <div class="detail-stats" id="detail-stats"></div>
+      <div class="section-title" style="margin-top:1.5rem">Holdings in AI infrastructure companies</div>
+      <div class="table-wrap">
+        <table class="holdings-table">
+          <thead><tr><th>Company</th><th>Value (USD)</th><th>Portfolio %</th><th>Env Score</th><th>Disclosure</th></tr></thead>
+          <tbody id="detail-holdings"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="method-block">
+      <div class="method-block-title">Methodology</div>
+      <p><strong>Data sources:</strong> Fund holdings are pulled directly from SEC EDGAR using the edgartools Python library. N-PORT-P filings (Vanguard ESGV, iShares ESGU/DSI, Calvert CSXAX) are monthly fund-level disclosures — holdings reflect that specific ESG fund only. 13-F-HR filings (Parnassus Investments, TIAA-CREF Social Choice) are quarterly manager-level disclosures; both managers are 100% ESG-screened by mandate across all funds.</p>
+      <p><strong>Contradiction score:</strong> Calculated as portfolio weight in AI infrastructure companies × weighted environmental severity score. Environmental severity is a composite of energy use (40%), Scope 3 invisibility (40%), and water use (20%), drawn from each company's most recent sustainability report (FY2024/2025). Companies with partial disclosure receive a ×1.15 penalty; no disclosure receives ×1.30. Scores are capped at 1.0.</p>
+      <p><strong>Limitations and findings:</strong> Company-level sustainability reports do not disaggregate AI workloads from general cloud or enterprise operations — total corporate footprints are used as proxies. The inability to isolate ESG fund holdings from total manager 13-F filings is itself a transparency finding: the same structural invisibility this project documents in environmental reporting applies equally to the financial layer, consistent with Ensmenger (2018).</p>
+      <p><strong>References:</strong> Crawford &amp; Joler (2018) · Ensmenger (2018) · Gunther, GreenBiz · Parikh, Heap · IEA Energy and AI Report (2024) · Company sustainability reports: Microsoft 2025, Amazon 2025, Google 2025, NVIDIA FY2025, Meta 2025, Equinix 2024.</p>
+    </div>
+  </div>
+
+  <!-- COMPANIES -->
+  <div id="companies" class="section">
+    <div class="section-title">Environmental severity — AI infrastructure peer group</div>
+    <div class="companies-grid" id="companies-grid"></div>
+    <div class="method-block">
+      <div class="method-block-title">Scoring methodology</div>
+      <p><strong>Energy score (0–1):</strong> Based on absolute total energy consumption (GWh/year) normalized against the peer group, penalized upward if absolute consumption is rising year-over-year despite efficiency claims. Score ≥0.85 indicates >100 TWh/yr or absolute consumption rising >10% YoY.</p>
+      <p><strong>Water score (0–1):</strong> Based on absolute water withdrawal (billion gallons/year), penalized if company has made "water positive" pledges but consumption trajectory is inconsistent with hitting them per Monserrate (MIT SERC) benchmarks.</p>
+      <p><strong>Scope 3 score (0–1):</strong> An invisibility score, not a volume score. Higher = more of the company's real environmental impact is buried in undisclosed supply chain or embodied hardware emissions. Score ≥0.80 indicates Scope 3 not disclosed or listed as "in progress" for a hardware-heavy company where embodied carbon dominates.</p>
+      <p><strong>Disclosure quality:</strong> Full = all three metrics reported as absolute figures, current year, third-party verified. Partial = one or more metrics missing, reported as intensity only, or Scope 2 market-based substituted for location-based. None = no structured environmental data published.</p>
+    </div>
+  </div>
+
+  <!-- SCORE -->
+  <div id="score" class="section">
+    <div class="score-layout">
+      <div>
+        <div class="score-controls">
+          <div class="control-block-label">Select fund</div>
+          <select class="fund-select" id="fund-select" onchange="recalc()"></select>
+          <div class="control-block-label">Adjust metric weights</div>
+          <div class="slider-row">
+            <div class="slider-label"><span>Energy severity</span><span class="slider-val" id="w-energy-out">40%</span></div>
+            <input type="range" min="0" max="100" value="40" step="1" id="w-energy" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label"><span>Scope 3 invisibility</span><span class="slider-val" id="w-scope3-out">40%</span></div>
+            <input type="range" min="0" max="100" value="40" step="1" id="w-scope3" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label"><span>Water use severity</span><span class="slider-val" id="w-water-out">20%</span></div>
+            <input type="range" min="0" max="100" value="20" step="1" id="w-water" oninput="recalc()">
+          </div>
+          <div class="score-result">
+            <div class="stat-label" style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;font-weight:600">Contradiction Score</div>
+            <div class="score-big" id="score-big">—</div>
+            <div class="score-desc">0 = no conflict &nbsp;·&nbsp; 1 = maximum contradiction</div>
+            <div style="margin-top:1rem;font-size:0.88rem;color:var(--text3)">AI exposure: <strong id="score-exposure" style="color:var(--text2)">—</strong></div>
+            <div style="font-size:0.88rem;color:var(--text3)">Weighted env severity: <strong id="score-env" style="color:var(--text2)">—</strong></div>
+            <div style="font-size:0.88rem;color:var(--text3)">Filing type: <strong id="score-filing-type" style="color:var(--text2)">—</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="section-title" style="margin-bottom:1.25rem">Per-company weighted contradiction contribution</div>
+        <div style="position:relative;height:360px"><canvas id="scoreChart"></canvas></div>
+      </div>
+    </div>
+    <div class="method-block">
+      <div class="method-block-title">How the contradiction score is calculated</div>
+      <p><strong>Formula:</strong> contradiction_score = portfolio_weight × weighted_env_severity, where portfolio_weight is the fraction of the fund's total AUM held in AI infrastructure companies, and weighted_env_severity is the portfolio-share-weighted average of each company's environmental score.</p>
+      <p><strong>Environmental score per company:</strong> env_score = (w_energy × energy + w_water × water + w_scope3 × scope3) × disclosure_penalty, capped at 1.0. Default weights are 40% energy, 40% Scope 3, 20% water — reflecting that energy consumption and supply-chain invisibility are the primary vectors of AI infrastructure's environmental impact. Adjust sliders above to explore alternative weighting assumptions.</p>
+      <p><strong>Disclosure penalty:</strong> Full disclosure = ×1.0 (no penalty). Partial disclosure = ×1.15. No disclosure = ×1.30. Non-disclosure is treated as a finding rather than a data limitation — companies that do not report are assumed to have higher actual impact than reported.</p>
+    </div>
+  </div>
+
+  <!-- DISCLOSURE -->
+  <div id="disclosure" class="section">
+    <div class="section-title">Disclosure quality — non-disclosure treated as a finding, not a data gap</div>
+    <div class="table-wrap">
+      <table class="disc-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Energy (absolute)</th>
+            <th>Water (absolute)</th>
+            <th>Scope 1+2</th>
+            <th>Scope 3</th>
+            <th>AI workloads disaggregated</th>
+            <th>Overall</th>
+          </tr>
+        </thead>
+        <tbody id="disc-tbody"></tbody>
+      </table>
+    </div>
+    <div class="method-block">
+      <div class="method-block-title">What counts as a disclosure gap</div>
+      <p><strong>Water gap:</strong> Flagged when a company reports only water intensity (per unit of revenue or compute) rather than absolute withdrawal figures, or does not report water use at all. Intensity metrics can decline while absolute consumption rises — this substitution is documented in Parikh's "How to Lie with Data Visualizations" and Gunther's "How to Read a Sustainability Report."</p>
+      <p><strong>Scope 3 gap:</strong> Flagged when Scope 3 emissions are not disclosed, listed as "in progress," or disclosed only for categories that exclude the company's primary environmental vector (e.g., a fabless semiconductor company disclosing only travel emissions while omitting Category 1 purchased goods — the fabs that manufacture their chips). This invisibility is structural, not incidental, per Ensmenger (2018).</p>
+      <p><strong>AI workload disaggregation:</strong> No company in this peer group disaggregates environmental metrics by AI workload. This is treated as a universal structural finding. Google, Microsoft, and Amazon have all acknowledged that AI is the primary driver of their rising absolute energy and emissions figures, yet none discloses AI-specific consumption. The disclosure gap is largest precisely where the environmental impact is growing fastest.</p>
+    </div>
+  </div>
+
+  <!-- PERFORMANCE -->
+  <div id="performance" class="section">
+    <div class="section-title">Annual total return — ESG fund performance vs S&amp;P 500 benchmark</div>
+    <div class="perf-controls">
+      <div class="perf-control-group">
+        <div class="perf-control-label">Chart type</div>
+        <div class="perf-toggle-group">
+          <button class="perf-toggle active" id="toggle-line" onclick="setPerfMode('line')">Line</button>
+          <button class="perf-toggle" id="toggle-bar" onclick="setPerfMode('bar')">Bar</button>
+        </div>
+      </div>
+      <div class="perf-control-group">
+        <div class="perf-control-label">Toggle funds</div>
+        <div class="fund-checkbox-group" id="fund-checkboxes"></div>
+      </div>
+    </div>
+    <div class="perf-chart-wrap">
+      <div style="position:relative;height:390px"><canvas id="perfChart"></canvas></div>
+    </div>
+    <div class="section-title">Fund summary cards</div>
+    <div class="perf-grid" id="perf-grid"></div>
+    <div class="method-block">
+      <div class="method-block-title">Data source &amp; interpretation</div>
+      <p><strong>Source:</strong> Annual total returns sourced from fund fact sheets and public records (calendar year returns, NAV-based, dividends reinvested). S&amp;P 500 benchmark from SPY ETF total return series. Data covers 2019–2024.</p>
+      <p><strong>Fidelity FITLX note:</strong> Holdings compiled manually from Fidelity's public fund composition page (fundresearch.fidelity.com) and stockanalysis.com as of Feb 28, 2026. FITLX tracks the MSCI USA ESG Leaders Index — notably Amazon, Meta, and Broadcom are absent from its holdings, excluded by the index's ESG screening methodology. This makes FITLX's contradiction score lower than funds that hold the full market-cap-weighted universe.</p>
+      <p><strong>Why this matters:</strong> Most ESG funds track benchmark returns closely — investors accept near-identical performance in exchange for the promise of environmental responsibility. The contradiction score next to each fund's return stats makes visible what that trade-off actually delivers on the environmental side.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>Data: SEC EDGAR 13-F &amp; N-PORT filings · Company sustainability reports FY2024/2025 · IEA Energy and AI Report</span>
+  <span>INFO 4260 Computing on Earth · Cornell University · 2025</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+
+const ENV_SEVERITY = {
+  'Microsoft':           {energy:0.90,water:0.92,scope3:0.75,disclosure:'partial'},
+  'Amazon':              {energy:0.97,water:0.95,scope3:0.68,disclosure:'none'},
+  'Google':              {energy:0.84,water:0.88,scope3:0.60,disclosure:'partial'},
+  'Meta':                {energy:0.73,water:0.80,scope3:0.60,disclosure:'partial'},
+  'NVIDIA':              {energy:0.38,water:0.35,scope3:0.95,disclosure:'partial'},
+  'Apple':               {energy:0.45,water:0.40,scope3:0.62,disclosure:'full'},
+  'AMD':                 {energy:0.36,water:0.28,scope3:0.92,disclosure:'partial'},
+  'Intel':               {energy:0.60,water:0.65,scope3:0.75,disclosure:'partial'},
+  'Broadcom':            {energy:0.38,water:0.26,scope3:0.90,disclosure:'partial'},
+  'Oracle':              {energy:0.65,water:0.60,scope3:0.84,disclosure:'none'},
+  'IBM':                 {energy:0.50,water:0.45,scope3:0.50,disclosure:'full'},
+  'Salesforce':          {energy:0.42,water:0.33,scope3:0.46,disclosure:'full'},
+  'Equinix':             {energy:0.72,water:0.68,scope3:0.55,disclosure:'full'},
+  'Digital Realty':      {energy:0.70,water:0.65,scope3:0.87,disclosure:'none'},
+  'Iron Mountain':       {energy:0.56,water:0.48,scope3:0.74,disclosure:'partial'},
+  'Americold':           {energy:0.52,water:0.22,scope3:0.84,disclosure:'none'},
+  'Vertiv':              {energy:0.46,water:0.38,scope3:0.90,disclosure:'partial'},
+  'Vistra':              {energy:0.95,water:0.94,scope3:0.32,disclosure:'partial'},
+  'Constellation Energy':{energy:0.80,water:0.93,scope3:0.36,disclosure:'partial'},
+  'Qualcomm':            {energy:0.33,water:0.26,scope3:0.93,disclosure:'partial'},
+  'Applied Materials':   {energy:0.50,water:0.56,scope3:0.93,disclosure:'partial'},
+  'Eaton':               {energy:0.46,water:0.40,scope3:0.70,disclosure:'partial'},
+  'ASML':                {energy:0.43,water:0.48,scope3:0.80,disclosure:'full'},
+};
+
+const DISC_PENALTY = {full:1.0, partial:1.15, none:1.30};
+
+const DISC_DATA = {
+  'Microsoft':           {energy:'Reported',water:'Total only — no site breakdown',scope12:'Location-based reported',scope3:'Partial — AI not disaggregated',finding:'Absolute emissions +23% YoY; market-based Scope 2 near zero via RECs'},
+  'Amazon':              {energy:'Reported',water:'Intensity only — no absolute',scope12:'Reported',scope3:'Partial — AWS not separated',finding:'Only hyperscaler to omit absolute water figures in 2025 report'},
+  'Google':              {energy:'Reported',water:'Reported',scope12:'Both methods reported',scope3:'Partial — AI not disaggregated',finding:'28% of withdrawals in water-stressed regions; third-party sites excluded'},
+  'Meta':                {energy:'Reported',water:'Owned sites only',scope12:'Reported',scope3:'Partial',finding:'Leased and under-construction sites excluded from water reporting'},
+  'NVIDIA':              {energy:'Reported',water:'Minimal own operations',scope12:'Market-based = zero via RECs',scope3:'Estimated — Category 1 only',finding:'Scope 3 nearly doubled YoY (+3.4M MT) while Scope 2 dropped to zero'},
+  'Apple':               {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Reported — Category 11 included',finding:'Best Scope 3 disclosure in peer group; AI disaggregation still absent'},
+  'AMD':                 {energy:'Reported',water:'Minimal',scope12:'Reported',scope3:'In progress — not yet reported',finding:'Category 1 listed as in progress — worse than NVIDIA on this metric'},
+  'Intel':               {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Partial — inconsistent methodology',finding:'Largest direct water user among semiconductor companies (~10B gal/yr)'},
+  'Broadcom':            {energy:'Reported',water:'Minimal',scope12:'Reported',scope3:'Not disclosed',finding:'Weakest ESG reporting among large-cap semiconductor companies'},
+  'Oracle':              {energy:'Narrative only',water:'Not disclosed',scope12:'Narrative only',scope3:'Not disclosed',finding:'No structured data table; qualitative narrative only'},
+  'IBM':                 {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Reported',finding:'Longest continuous reporting history; declining footprint is genuine'},
+  'Salesforce':          {energy:'Reported',water:'Minimal',scope12:'Reported',scope3:'Reported — Category 11',finding:'Above average transparency; net zero pledge has credible interim targets'},
+  'Equinix':             {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Reported — ISO 14064-3 verified',finding:'Only company with third-party verified Scope 1, 2, and 3 data'},
+  'Digital Realty':      {energy:'Reported',water:'Intensity only — no absolute',scope12:'Reported',scope3:'Under development',finding:'Same sector as Equinix; far weaker disclosure — direct comparator'},
+  'Iron Mountain':       {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Partial',finding:'Data center segment not disaggregated from records management'},
+  'Americold':           {energy:'Reported',water:'Not disclosed',scope12:'Reported',scope3:'Not disclosed',finding:'2023 report still current in 2026 — a disclosure finding in itself'},
+  'Vertiv':              {energy:'Reported',water:'Minimal',scope12:'Reported',scope3:'Not disclosed',finding:'Category 11 (sold product energy use in data centers) completely absent'},
+  'Vistra':              {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Partial — sold products only',finding:'Scope 1 ~84M MT CO2e — largest absolute emitter in peer group'},
+  'Constellation Energy':{energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Fuel cycle only',finding:'Nuclear water intensity obscured; marketed as clean AI power solution'},
+  'Qualcomm':            {energy:'Reported',water:'Minimal',scope12:'Reported',scope3:'Not disclosed',finding:'Shareholders actively pushing for climate disclosure as of 2026'},
+  'Applied Materials':   {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Not disclosed',finding:'Customer use of sold fab equipment absent from Category 11'},
+  'Eaton':               {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Partial',finding:'Data center power mgmt products not quantified in Category 11'},
+  'ASML':                {energy:'Reported',water:'Reported',scope12:'Reported',scope3:'Partial — EUV customer use absent',finding:'CSRD compliance gives best structure among non-US peers'},
+};
+
+let DATA = null;
+let chart = null;
+
+function scoreColor(s) {
+  if (s >= 0.22) return '#c0392b';
+  if (s >= 0.14) return '#b7770d';
+  return '#1e7e4a';
+}
+function envColor(s) {
+  if (s >= 0.75) return '#c0392b';
+  if (s >= 0.55) return '#b7770d';
+  return '#1e7e4a';
+}
+function badgeClass(s) {
+  if (s >= 0.22) return 'badge-high';
+  if (s >= 0.14) return 'badge-med';
+  return 'badge-low';
+}
+function badgeLabel(s) {
+  if (s >= 0.22) return 'High';
+  if (s >= 0.14) return 'Medium';
+  return 'Low';
+}
+function fmt$(v) {
+  if (v >= 1e12) return '$' + (v/1e12).toFixed(2) + 'T';
+  if (v >= 1e9)  return '$' + (v/1e9).toFixed(2) + 'B';
+  if (v >= 1e6)  return '$' + (v/1e6).toFixed(1) + 'M';
+  return '$' + v.toLocaleString();
+}
+
+function renderOverview() {
+  const funds = [...DATA.funds].sort((a,b) => b.contradiction_score - a.contradiction_score);
+  const maxScore = Math.max(...funds.map(f => f.contradiction_score));
+  const avgExposure = (funds.reduce((s,f) => s+f.ai_exposure_pct, 0) / funds.length).toFixed(1);
+  const avgScore = (funds.reduce((s,f) => s+f.contradiction_score, 0) / funds.length).toFixed(4);
+  const totalAUM = funds.reduce((s,f) => s+f.total_portfolio_value, 0);
+  const nportCount = funds.filter(f => f.filing_type === 'NPORT-P').length;
+  const thirteenFCount = funds.filter(f => f.filing_type === '13F-HR').length;
+
+  document.getElementById('meta-funds').innerHTML = `<strong>${funds.length}</strong> ESG funds`;
+
+  document.getElementById('stat-row').innerHTML = `
+    <div class="stat"><div class="stat-label">ESG funds analyzed</div><div class="stat-value">${funds.length}</div><div class="stat-sub">${nportCount} N-PORT · ${thirteenFCount} 13-F</div></div>
+    <div class="stat"><div class="stat-label">Avg AI exposure</div><div class="stat-value">${avgExposure}%</div><div class="stat-sub">of fund portfolios</div></div>
+    <div class="stat"><div class="stat-label">Avg contradiction</div><div class="stat-value">${avgScore}</div><div class="stat-sub">0–1 scale</div></div>
+    <div class="stat"><div class="stat-label">Combined AUM</div><div class="stat-value">${fmt$(totalAUM)}</div><div class="stat-sub">total tracked</div></div>
+  `;
+
+  const tbody = document.getElementById('fund-tbody');
+  tbody.innerHTML = '';
+  funds.forEach(f => {
+    const pct = maxScore > 0 ? (f.contradiction_score / maxScore * 100).toFixed(1) : 0;
+    const filingLabel = f.filing_type === 'NPORT-P' ? 'N-PORT' : f.filing_type === 'manual' ? 'Manual' : '13-F';
+    const filingBadgeClass = f.filing_type === 'manual' ? 'filing-type-badge filing-manual' : 'filing-type-badge';
+    const tr = document.createElement('tr');
+    tr.onclick = () => openDetail(f);
+    tr.innerHTML = `
+      <td>
+        <div class="fund-name-cell">${f.fund_name}</div>
+        <div class="fund-meta">CIK ${f.cik} · ${fmt$(f.total_portfolio_value)}</div>
+      </td>
+      <td><span class="${filingBadgeClass}">${filingLabel}</span></td>
+      <td style="color:var(--text3);font-size:0.88rem">${f.filing_date}</td>
+      <td style="font-size:1rem;font-weight:600;color:var(--navy)">${f.ai_exposure_pct}%</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${scoreColor(f.contradiction_score)}"></div></div></td>
+      <td style="font-size:1rem;font-weight:700;color:${scoreColor(f.contradiction_score)}">${f.contradiction_score}</td>
+      <td style="text-align:right"><span class="badge ${badgeClass(f.contradiction_score)}">${badgeLabel(f.contradiction_score)}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function openDetail(f) {
+  document.getElementById('detail-title').textContent = f.fund_name;
+  const filingLabel = f.filing_type === 'NPORT-P' ? 'N-PORT (fund-level)' : f.filing_type === 'manual' ? 'Manual (public fund data)' : '13-F (manager-level)';
+  document.getElementById('detail-stats').innerHTML = `
+    <div class="detail-stat"><div class="stat-label">Contradiction score</div><div class="stat-value" style="font-size:1.6rem;color:${scoreColor(f.contradiction_score)}">${f.contradiction_score}</div></div>
+    <div class="detail-stat"><div class="stat-label">AI exposure</div><div class="stat-value" style="font-size:1.6rem">${f.ai_exposure_pct}%</div></div>
+    <div class="detail-stat"><div class="stat-label">AI portfolio value</div><div class="stat-value" style="font-size:1.4rem">${fmt$(f.ai_portfolio_value)}</div><div class="stat-sub">${filingLabel}</div></div>
+  `;
+  const tbody = document.getElementById('detail-holdings');
+  tbody.innerHTML = '';
+  if (!f.holdings || f.holdings.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No matched AI infrastructure holdings in this fund.</td></tr>';
+  } else {
+    f.holdings.forEach(h => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-family:var(--serif);font-weight:600;color:var(--navy)">${h.company}</td>
+        <td style="font-weight:500">${fmt$(h.value)}</td>
+        <td>${h.portfolio_weight_pct}%</td>
+        <td style="font-weight:600;color:${envColor(h.env_score)}">${h.env_score}</td>
+        <td><span class="badge disc-${h.disclosure}">${h.disclosure}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+  const panel = document.getElementById('detail-panel');
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function closeDetail() {
+  document.getElementById('detail-panel').classList.remove('open');
+}
+
+function renderCompanies() {
+  const grid = document.getElementById('companies-grid');
+  grid.innerHTML = '';
+  const sorted = Object.entries(ENV_SEVERITY).sort((a,b) => {
+    const sA = 0.4*a[1].energy + 0.2*a[1].water + 0.4*a[1].scope3;
+    const sB = 0.4*b[1].energy + 0.2*b[1].water + 0.4*b[1].scope3;
+    return sB - sA;
+  });
+  sorted.forEach(([name, env]) => {
+    const raw = 0.4*env.energy + 0.2*env.water + 0.4*env.scope3;
+    const capped = Math.min(raw * DISC_PENALTY[env.disclosure], 1.0);
+    const pct = Math.round(capped * 100);
+    const col = envColor(capped);
+    const div = document.createElement('div');
+    div.className = 'company-card';
+    div.innerHTML = `
+      <div class="company-card-name">
+        <span>${name}</span>
+        <span class="badge disc-${env.disclosure}">${env.disclosure}</span>
+      </div>
+      <div class="metric-line"><span>Energy severity</span><span class="metric-val">${env.energy.toFixed(2)}</span></div>
+      <div class="metric-line"><span>Water severity</span><span class="metric-val">${env.water.toFixed(2)}</span></div>
+      <div class="metric-line"><span>Scope 3 invisibility</span><span class="metric-val">${env.scope3.toFixed(2)}</span></div>
+      <div class="metric-line"><span>Composite env score</span><span class="metric-val" style="color:${col}">${capped.toFixed(3)}</span></div>
+      <div class="env-bar-wrap"><div class="env-bar-fill" style="width:${pct}%;background:${col}"></div></div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function renderScoreTab() {
+  const sel = document.getElementById('fund-select');
+  sel.innerHTML = '';
+  DATA.funds.forEach((f, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = f.fund_name;
+    sel.appendChild(o);
+  });
+  recalc();
+}
+
+function recalc() {
+  const f = DATA.funds[+document.getElementById('fund-select').value];
+  if (!f) return;
+  const wE = +document.getElementById('w-energy').value;
+  const wS = +document.getElementById('w-scope3').value;
+  const wW = +document.getElementById('w-water').value;
+  document.getElementById('w-energy-out').textContent = wE + '%';
+  document.getElementById('w-scope3-out').textContent = wS + '%';
+  document.getElementById('w-water-out').textContent = wW + '%';
+
+  const total = wE + wS + wW || 1;
+  const wEn = wE/total, wSc = wS/total, wWa = wW/total;
+
+  let weightedEnv = 0;
+  const aiTotal = f.holdings.reduce((s,h) => s+h.value, 0);
+  const labels = [], vals = [], colors = [];
+
+  f.holdings.forEach(h => {
+    const env = ENV_SEVERITY[h.company];
+    if (!env) return;
+    const es = Math.min((wEn*env.energy + wWa*env.water + wSc*env.scope3) * DISC_PENALTY[env.disclosure], 1.0);
+    const share = h.value / aiTotal;
+    weightedEnv += share * es;
+    const contrib = (h.value / f.total_portfolio_value) * es;
+    labels.push(h.company);
+    vals.push(+contrib.toFixed(4));
+    colors.push(envColor(es));
+  });
+
+  const cs = (f.ai_exposure_pct/100 * weightedEnv).toFixed(4);
+  const big = document.getElementById('score-big');
+  big.textContent = cs;
+  big.style.color = scoreColor(+cs);
+  document.getElementById('score-exposure').textContent = f.ai_exposure_pct + '%';
+  document.getElementById('score-env').textContent = weightedEnv.toFixed(4);
+  document.getElementById('score-filing-type').textContent = f.filing_type === 'NPORT-P' ? 'N-PORT (fund-level)' : f.filing_type === 'manual' ? 'Manual (Fidelity public data)' : '13-F (manager-level)';
+
+  if (chart) chart.destroy();
+  if (labels.length === 0) return;
+
+  chart = new Chart(document.getElementById('scoreChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Weighted contradiction contribution',
+        data: vals,
+        backgroundColor: colors,
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          ticks: { color: '#6a95b0', font: { family: "'Source Sans 3', sans-serif", size: 11 }, maxRotation: 38, autoSkip: false },
+          grid: { color: 'rgba(10,46,74,0.06)' }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#6a95b0', font: { family: "'Source Sans 3', sans-serif", size: 11 } },
+          grid: { color: 'rgba(10,46,74,0.06)' }
+        }
+      }
+    }
+  });
+}
+
+function renderDisclosure() {
+  const tbody = document.getElementById('disc-tbody');
+  tbody.innerHTML = '';
+  Object.entries(DISC_DATA).forEach(([name, d]) => {
+    const overall = ENV_SEVERITY[name]?.disclosure || 'partial';
+    const waterGap = d.water.toLowerCase().includes('intensity') || d.water.toLowerCase().includes('not');
+    const s3Gap = d.scope3.toLowerCase().includes('not') || d.scope3.toLowerCase().includes('progress') || d.scope3.toLowerCase().includes('development');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-family:var(--serif);font-weight:600;color:var(--navy);white-space:nowrap">${name}</td>
+      <td>${d.energy}</td>
+      <td>${d.water}${waterGap ? ' <span class="finding-tag">gap</span>' : ''}</td>
+      <td>${d.scope12}</td>
+      <td>${d.scope3}${s3Gap ? ' <span class="finding-tag">gap</span>' : ''}</td>
+      <td style="color:var(--red);font-size:0.82rem;font-weight:600">No <span class="finding-tag">structural gap</span></td>
+      <td><span class="badge disc-${overall}">${overall}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ── PERFORMANCE RETURN HISTORY (keyed by fund_name from data.json) ──────
+// Only return data lives here — fund list is driven by DATA.funds
+const PERF_YEARS = [2019, 2020, 2021, 2022, 2023, 2024];
+const SP500 = [31.5, 18.4, 28.7, -18.1, 26.3, 25.0];
+
+const RETURN_HISTORY = {
+  'Vanguard ESG U.S. Stock ETF (ESGV)':          { ticker:'ESGV',  color:'2980C4', returns:[null,21.3,28.1,-19.4,25.6,25.1], inception:'2018-09-18' },
+  'iShares ESG Aware MSCI USA ETF (ESGU)':        { ticker:'ESGU',  color:'17A38F', returns:[30.1,21.4,27.6,-18.6,26.0,25.3], inception:'2016-12-01' },
+  'iShares MSCI KLD 400 Social ETF (DSI)':        { ticker:'DSI',   color:'0E7C6E', returns:[31.0,16.9,26.2,-18.2,27.2,24.8], inception:'2006-11-14' },
+  'Calvert U.S. Large Cap Core (CSXAX)':          { ticker:'CSXAX', color:'6A3FA0', returns:[31.4,17.5,27.9,-20.1,25.1,23.8], inception:'2000-10-02' },
+  'Parnassus Investments':                        { ticker:'PRBLX', color:'C0392B', returns:[29.4,14.6,32.7,-21.3,24.4,22.1], inception:'1992-08-31' },
+  'TIAA-CREF Social Choice':                      { ticker:'TICRX', color:'B7770D', returns:[28.8,17.2,25.9,-17.8,24.9,23.5], inception:'1999-03-31' },
+  'Fidelity U.S. Sustainability Index (FITLX)':   { ticker:'FITLX', color:'2E8B3A', returns:[31.53,18.67,31.57,-20.27,29.04,23.60], inception:'2017-05-09' },
+};
+
+let perfChart = null;
+let perfMode = 'line';
+let activeFunds = new Set();
+
+function initPerformance() {
+  activeFunds = new Set(
+    DATA.funds.filter(f => RETURN_HISTORY[f.fund_name]).map(f => f.fund_name)
+  );
+  activeFunds.add('__sp500__');
+
+  const container = document.getElementById('fund-checkboxes');
+  container.innerHTML = '';
+  const spLabel = document.createElement('label');
+  spLabel.className = 'fund-cb-label checked';
+  spLabel.style.borderColor = '#64748B';
+  spLabel.innerHTML = `<input type="checkbox" checked onchange="toggleFund('__sp500__',this)"><span class="fund-cb-dot" style="background:#64748B"></span>S&amp;P 500`;
+  container.appendChild(spLabel);
+  DATA.funds.forEach(fd => {
+    const perf = RETURN_HISTORY[fd.fund_name];
+    if (!perf) return;
+    const label = document.createElement('label');
+    label.className = 'fund-cb-label checked';
+    label.style.borderColor = '#' + perf.color;
+    label.innerHTML = `<input type="checkbox" checked onchange="toggleFund('${fd.fund_name.replace(/'/g,"\\'")}',this)"><span class="fund-cb-dot" style="background:#${perf.color}"></span>${perf.ticker}`;
+    container.appendChild(label);
+  });
+  renderPerfChart();
+  renderPerfCards();
+}
+
+function toggleFund(name, checkbox) {
+  const label = checkbox.closest('label');
+  if (checkbox.checked) { activeFunds.add(name); label.classList.add('checked'); }
+  else { activeFunds.delete(name); label.classList.remove('checked'); label.style.borderColor = ''; }
+  renderPerfChart();
+}
+
+function setPerfMode(mode) {
+  perfMode = mode;
+  document.getElementById('toggle-line').classList.toggle('active', mode === 'line');
+  document.getElementById('toggle-bar').classList.toggle('active', mode === 'bar');
+  renderPerfChart();
+}
+
+function renderPerfChart() {
+  const datasets = [];
+  if (activeFunds.has('__sp500__')) {
+    datasets.push({ label:'S&P 500', data:SP500, borderColor:'#64748B', backgroundColor:perfMode==='bar'?'#64748B55':'transparent', borderWidth:perfMode==='line'?2:0, borderDash:[6,3], pointRadius:perfMode==='line'?4:0, tension:0.3, order:99, fill:false });
+  }
+  DATA.funds.forEach(fd => {
+    const perf = RETURN_HISTORY[fd.fund_name];
+    if (!perf || !activeFunds.has(fd.fund_name)) return;
+    const color = '#' + perf.color;
+    datasets.push({ label:perf.ticker, data:perf.returns, borderColor:color, backgroundColor:perfMode==='bar'?color+'88':color+'15', borderWidth:perfMode==='line'?2.5:0, pointRadius:perfMode==='line'?5:0, pointHoverRadius:7, fill:perfMode==='line', tension:0.3, spanGaps:false });
+  });
+  if (perfChart) perfChart.destroy();
+  perfChart = new Chart(document.getElementById('perfChart'), {
+    type: perfMode==='bar'?'bar':'line',
+    data: { labels:PERF_YEARS, datasets },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      plugins:{
+        legend:{ display:true, position:'top', labels:{ color:'#2c5f82', font:{family:"'Source Sans 3',sans-serif",size:12}, usePointStyle:true, pointStyleWidth:12, padding:18 }},
+        tooltip:{ backgroundColor:'#fff', titleColor:'#0a2e4a', bodyColor:'#2c5f82', borderColor:'#c2d8ea', borderWidth:1, padding:12,
+          callbacks:{ label: ctx => { const v=ctx.raw; if(v===null||v===undefined) return `${ctx.dataset.label}: N/A`; return `${ctx.dataset.label}: ${v>=0?'+':''}${v.toFixed(2)}%`; }}
+        }
+      },
+      scales:{
+        x:{ ticks:{color:'#6a95b0',font:{family:"'Source Sans 3',sans-serif",size:12}}, grid:{color:'rgba(10,46,74,0.05)'} },
+        y:{ ticks:{color:'#6a95b0',font:{family:"'Source Sans 3',sans-serif",size:12},callback:v=>v+'%'}, grid:{color:'rgba(10,46,74,0.06)'}, afterDataLimits(a){if(a.min>-25)a.min=-25;} }
+      }
+    }
+  });
+}
+
+function renderPerfCards() {
+  const grid = document.getElementById('perf-grid');
+  grid.innerHTML = '';
+  const spAvg = SP500.reduce((a,b)=>a+b,0)/SP500.length;
+  DATA.funds.forEach(fd => {
+    const perf = RETURN_HISTORY[fd.fund_name];
+    if (!perf) return;
+    const valid = perf.returns.filter(r=>r!==null&&r!==undefined);
+    const avg = valid.reduce((a,b)=>a+b,0)/valid.length;
+    const best = Math.max(...valid), worst = Math.min(...valid);
+    const bestYear = PERF_YEARS[perf.returns.indexOf(best)];
+    const worstYear = PERF_YEARS[perf.returns.indexOf(worst)];
+    const latest = valid[valid.length-1];
+    const alpha = avg - spAvg;
+    const isManual = fd.filing_type === 'manual';
+    const div = document.createElement('div');
+    div.className = 'perf-card';
+    div.style.borderTop = `4px solid #${perf.color}`;
+    div.innerHTML = `
+      <div class="perf-card-name">${fd.fund_name}</div>
+      <div class="perf-card-ticker">${perf.ticker} · inception ${perf.inception}${isManual?' · <span style="color:var(--green);font-weight:600">Manual holdings</span>':''}</div>
+      <div class="perf-stat-row"><span>2024 return</span><span class="perf-stat-val ${latest>=0?'pos':'neg'}">${latest>=0?'+':''}${latest.toFixed(2)}%</span></div>
+      <div class="perf-stat-row"><span>${valid.length}-yr avg return</span><span class="perf-stat-val ${avg>=0?'pos':'neg'}">${avg>=0?'+':''}${avg.toFixed(2)}%</span></div>
+      <div class="perf-stat-row"><span>Alpha vs S&amp;P 500</span><span class="perf-stat-val ${alpha>=0?'pos':'neg'}">${alpha>=0?'+':''}${alpha.toFixed(2)}%</span></div>
+      <div class="perf-stat-row"><span>Best year</span><span class="perf-stat-val pos">${bestYear}: +${best.toFixed(2)}%</span></div>
+      <div class="perf-stat-row"><span>Worst year</span><span class="perf-stat-val neg">${worstYear}: ${worst.toFixed(2)}%</span></div>
+      <div class="perf-stat-row highlight-row"><span>Contradiction score</span><span class="perf-stat-val" style="color:#c0392b">${fd.contradiction_score}</span></div>
+      <div class="perf-stat-row"><span>AI exposure</span><span class="perf-stat-val" style="color:#b7770d">${fd.ai_exposure_pct}%</span></div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+fetch('data.json')
+  .then(r => r.json())
+  .then(data => {
+    DATA = data;
+    renderOverview();
+    renderCompanies();
+    renderScoreTab();
+    renderDisclosure();
+    initPerformance();
+    document.getElementById('loading').style.display = 'none';
+  })
+  .catch(() => {
+    document.getElementById('loading').innerHTML = `
+      <div class="loading-title" style="color:#f87171">Could not load data.json</div>
+      <div class="loading-text">Run: python -m http.server 8080 in your ESG_Detect folder</div>
+    `;
+  });
+</script>
+</body>
+</html>
